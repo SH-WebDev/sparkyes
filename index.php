@@ -2,7 +2,7 @@
 $img_path = get_template_directory_uri() . '/assets/img/homepage/';
 $home_url = get_home_url();
 ?>
-<section class="section_padding banner flex-center relative pb-0 background-cover">
+<section class="banner flex-center relative pb-0 background-cover">
     <div class="banner-layer layer-current"></div>
     <div class="banner-layer layer-next"></div>
     <div class="wrapper">
@@ -72,7 +72,7 @@ $home_url = get_home_url();
     </div>
 </section>
 
-<section class="section_padding core_programs">
+<section class="core_programs">
     <div class="wrapper">
         <div class="header flex align-center justify-between gap-x-[50px] gap-y-[30px] flex-wrap mb-60 !flex-direction-row">
             <div class="left_content">
@@ -171,7 +171,7 @@ $home_url = get_home_url();
     </div>
 </section>
 
-<section class="section_padding what_sets_us_appart">
+<section class="what_sets_us_appart">
     <div class="wrapper">
         <div class="container-fluid">
             <div class="flex flex-wrap">
@@ -241,7 +241,7 @@ $home_url = get_home_url();
     </div>
 </section>
 
-<section class="section_padding meet_our_coaches !px-0">
+<section class="meet_our_coaches !px-0">
     <div class="flex flex-wrap">
         <div class="w-full">
             <div class="header flex items-center flex-col mx-auto px-[20px] mb-60 max-w-[650px]">
@@ -306,7 +306,7 @@ $home_url = get_home_url();
     </div>
 </section>
 
-<section class="section_padding our_story">
+<section class="our_story">
     <div class="wrapper">
         <div class="flex flex-wrap lg:flex-nowrap gap-[50px] mb-60">
             <div class="2xl:w-6/12 lg:w-5/12">
@@ -382,7 +382,7 @@ $home_url = get_home_url();
     </div>
 </section>
 
-<section class="section_padding we_work_width">
+<section class="we_work_width">
     <div class="wrapper">
         <div class="flex flex-col">
             <div class="w-full">
@@ -500,7 +500,7 @@ $home_url = get_home_url();
         </div>
 </section>
 
-<section class="section_padding testimonial bg-[#FFFAF5]">
+<section class="testimonial bg-[#FFFAF5]">
     <div class="wrapper">
         <div class="container-fluid">
             <div class="row">
@@ -545,7 +545,7 @@ $home_url = get_home_url();
     </div>
 </section>
 
-<section class="section_padding contact_us">
+<section class="contact_us">
     <div class="wrapper">
         <div class="flex items-center flex-wrap lg:flex-nowrap gap-[50px] contact_us_bg px-[30px] py-[40px] md:px-[70px] md:py-[60px] lg:px-[80px] lg:py-[80px] xl:px-[114px] xl:py-[150px] bg-white">
             <div class="lg:w-7/12 lg:pe-5">

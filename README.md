@@ -179,5 +179,15 @@ git commit -m "update"
 git push origin main
 ```
 
+<!--
+This command establishes a secure shell (SSH) connection to a remote server. It is used to log in and manage the server where the application is hosted.
+
+- `ssh`: The command to initiate the SSH connection.
+- `-i C:\Users\SEO-WEBDEV\.ssh\id_rsa`: Specifies the path to the private identity file (`id_rsa`) used for authentication. This key must correspond to a public key stored on the server.
+- `sparkyesinnovnat@sparkyes.innovnational.com`: The username (`sparkyesinnovnat`) and the hostname (`sparkyes.innovnational.com`) of the server to connect to.
+- `-p 1988`: Specifies the port number (`1988`) on the remote server to connect to, which is a non-standard port for SSH (the default is 22).
+-->
+ssh -i C:\Users\SEO-WEBDEV\.ssh\id_rsa sparkyesinnovnat@sparkyes.innovnational.com -p 1988
+
 ssh sparkyesinnovnat@sparkyes.innovnational.com -p 1988
 cd /home/sparkyesinnovnat/public_html/wp-content/themes/spark-yes

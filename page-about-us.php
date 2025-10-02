@@ -1,11 +1,9 @@
 <?php get_header();
 // Template Name: About Us
 $banner_data = [
-    'content_width' => isset($content_width) ? $content_width : '767px',
     'banner_header' => get_field('banner_header'),
     'banner_content' => get_field('banner_content'),
     'banner_background_image' => get_field('banner_background_image'),
-    'banner_class' => 'min-h-[600px] flex flex-col justify-center section_padding', // Default class for the terms and conditions banner
 ];
 get_template_part('template/banner', null, $banner_data);
 ?>

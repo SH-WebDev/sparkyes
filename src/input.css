@@ -10,7 +10,7 @@
     @apply bg-[var(--orange)] transition-all duration-500 ease-in-out;
 }
 
-.section_padding {
+section {
     @apply 2xl:py-[100px] 2xl:px-[30px] lg:py-[70px] lg:px-[30px] py-[50px] px-[20px];
 }
 

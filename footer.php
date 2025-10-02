@@ -26,7 +26,7 @@
                                 echo file_get_contents($img_path . '/linkedin.svg');
                                 ?>
                             </a>
-                            <a href="https://www.instagram.com/sparkyesph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center">
+                            <a href="https://www.instagram.com/sparkyesph/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center text-underline">
                                 <?php
                                 echo file_get_contents($img_path . '/instagram.svg');
                                 ?>
@@ -79,7 +79,7 @@
         </div>
         <div class="w-full mt-[60px]">
             <div class="copy_write flex flex-col md:flex-row items-center justify-between">
-                <p class="!text-white text-center md:text-left mb-4 md:mb-0">Copyright © <?= date("Y") ?> <a target="_blank" href="https://seo-hacker.com/sitemap.xml/" title="SEO Hacker Blog" class="underline">SEO Hacker</a>. Optimized and maintained by <a target="_blank" href="https://sean.si/" class="underline">Sean Si</a> of <a target="_blank" href="https://seo-hacker.net/" class="underline">SEO Hacker</a></p>
+                <p class="!text-white text-center md:text-left mb-4 md:mb-0">Copyright © <?= date("Y") ?> <a target="_blank" href="https://seo-hacker.com/sitemap.xml/" title="SEO Hacker Blog" class="!underline">SEO Hacker</a>. Optimized and maintained by <a target="_blank" href="https://sean.si/" class="!underline">Sean Si</a> of <a target="_blank" href="https://seo-hacker.net/" class="!underline">SEO Hacker</a></p>
                 <div class="left_content flex items-center space-x-2">
                     <a href="<?= get_home_url(); ?>/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="hover:underline">Terms and Conditions</a>
                     <span class="text-white">|</span>
