@@ -140,29 +140,6 @@ $(document).ready(function () {
     // counter("count5", 0, 100, 3000);
 
 
-    // Common carousel options for logo rows
-    function initLogoCarousel(selector, extraOptions = {}) {
-        $(selector).owlCarousel(Object.assign({
-            loop: true,
-            autoWidth: true,
-            items: 9,
-            margin: 60,
-            nav: false,
-            dots: false,
-            autoplay: true,
-            autoplaySpeed: 4200,
-            autoplayTimeout: 4200,
-            slideTransition: 'linear',
-            mouseDrag: false,
-        }, extraOptions));
-    }
-
-    $('#logos_first_row, #logos_second_row').trigger('refresh.owl.carousel');
-
-
-    initLogoCarousel('#logos_first_row');
-    initLogoCarousel('#logos_second_row', { rtl: true }); // Enable right-to-left animation for second row
-
     $('#testimonial').owlCarousel({
         loop: true,
         margin: 30,

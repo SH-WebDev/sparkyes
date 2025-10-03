@@ -15,7 +15,7 @@ section {
 }
 
 .mb-60 {
-    @apply mb-[30px] md:mb-[45px] lg:mb-[60px];
+    @apply !mb-[30px] md:!mb-[45px] lg:!mb-[60px];
 }
 
 .flex-center-center {
@@ -163,4 +163,8 @@ p {
 
 .header{
     @apply mx-auto flex items-center mb-[30px] md:mb-[45px] lg:mb-[60px];
+}
+
+.box_shadow {
+    @apply shadow-[0_4px_15px_0_rgba(0,0,0,0.05)] p-[30px] rounded-[2px]
 }

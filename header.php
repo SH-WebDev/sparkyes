@@ -8,6 +8,7 @@ $css_path = get_stylesheet_directory_uri() . '/inc/css'; ?>
     <title><?php wp_title() ?></title>
     <link rel="stylesheet" href="<?php echo get_stylesheet_directory_uri(); ?>/src/output.css">
     <?php wp_head(); ?>
+    
 </head>
 
 <body <?php echo body_class(); ?>>

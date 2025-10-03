@@ -3,5 +3,7 @@ Akismet Anti-spam: Spam Protection
 Classic Editor
 Contact Form 7
 Contact Form CFDB7
+Copy & Delete Posts
+Custom Post Type UI
 Hello Dolly
 Yoast SEO

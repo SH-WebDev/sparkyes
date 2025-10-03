@@ -335,13 +335,6 @@ section.our_story .red_box>div:not(:last-child)::after {
     height: 100%;
 }
 
-
-section.we_work_width .owl-carousel .owl-item img {
-    object-fit: contain;
-    height: 80px;
-    object-position: center;
-}
-
 section.we_work_width .owl-carousel {
     position: relative;
 }

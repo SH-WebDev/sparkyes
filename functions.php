@@ -57,89 +57,15 @@ add_filter('the_content', 'remove_br_from_content');
 // disable wrapper of cf7 p tag
 add_filter('wpcf7_autop_or_not', '__return_false');
 
-// Enable TinyMCE (WYSIWYG) editor for excerpts
-function wysiwyg_excerpt_meta_box()
-{
-    remove_meta_box('postexcerpt', null, 'normal');
-    add_meta_box(
-        'postexcerpt',
-        __('Excerpt'),
-        'wysiwyg_excerpt_meta_box_callback',
-        null,
-        'normal',
-        'high'
-    );
-}
-add_action('add_meta_boxes', 'wysiwyg_excerpt_meta_box');
-
-function wysiwyg_excerpt_meta_box_callback($post)
-{
-    $excerpt = get_the_excerpt($post);
-    wp_editor(
-        $excerpt,
-        'excerpt',
-        array(
-            'textarea_rows' => 10,
-            'media_buttons' => false,
-            'teeny'         => true,
-        )
-    );
-}
 
 
-function save_active_plugins_list()
-{
-    $active_plugins = get_option('active_plugins');
-    if (is_multisite()) {
-        $network_plugins = get_site_option('active_sitewide_plugins');
-        if ($network_plugins && is_array($network_plugins)) {
-            $active_plugins = array_merge($active_plugins, array_keys($network_plugins));
-        }
-    }
-    $plugin_names = array();
-    foreach ($active_plugins as $plugin_file) {
-        $plugin_data = get_plugin_data(WP_PLUGIN_DIR . '/' . $plugin_file, false, false);
-        $plugin_names[] = $plugin_data['Name'] ?? $plugin_file;
-    }
-    $output = implode(PHP_EOL, $plugin_names);
-    $file = get_template_directory() . '/plugin.txt';
-    file_put_contents($file, $output);
-}
-add_action('admin_init', 'save_active_plugins_list');
 
 
 
 require_once get_template_directory() . '/assets.php';
+require_once get_template_directory() . '/functions/save_active_plugins_list.php';
+require_once get_template_directory() . '/functions/wysiwyg_excerpt_meta_box_callback.php';
+require_once get_template_directory() . '/functions/dequeue_wp_block_library_css.php';
+require_once get_template_directory() . '/functions/minify_html_output.php';
+require_once get_template_directory() . '/functions/assets.php';
 
-function dequeue_wp_block_library_css()
-{
-    wp_dequeue_style('wp-block-library');
-    wp_dequeue_style('wp-block-library-theme');
-    wp_dequeue_style('wc-block-style'); // If WooCommerce blocks are used
-}
-add_action('wp_enqueue_scripts', 'dequeue_wp_block_library_css', 100);
-
-function minify_html_output($buffer)
-{
-    if (preg_match('/<html[^>]*>(.*?)<\/body>/is', $buffer, $matches)) {
-        $body_content = $matches[1];
-
-        // Minify the body content
-        $minified = preg_replace([
-            '/\>[^\S ]+/s',    // strip whitespaces after tags, except space
-            '/[^\S ]+\</s',    // strip whitespaces before tags, except space
-            '/(\s)+/s'         // shorten multiple whitespace sequences
-        ], ['>', '<', '\\1'], $body_content);
-
-        // Replace original with minified content
-        $buffer = str_replace($matches[1], $minified, $buffer);
-    }
-
-    return $buffer;
-}
-
-function start_html_minify()
-{
-    ob_start('minify_html_output');
-}
-add_action('template_redirect', 'start_html_minify');

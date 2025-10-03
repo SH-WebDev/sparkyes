@@ -36,6 +36,23 @@ function setEqualHeightForSection(sectionSelector, secondSelector, groupSizeBrea
     }
 }
 
+function initLogoCarousel(selector, extraOptions = {}) {
+    $(selector).owlCarousel(Object.assign({
+        loop: true,
+        autoWidth: true,
+        items: 9,
+        margin: 60,
+        nav: false,
+        dots: false,
+        autoplay: true,
+        autoplaySpeed: 4200,
+        autoplayTimeout: 4200,
+        slideTransition: 'linear',
+        mouseDrag: false,
+    }, extraOptions));
+}
+
+
 $(document).ready(function () {
     $(window).on('load', function () {
 
@@ -83,43 +100,6 @@ $(document).ready(function () {
         { min: 768, size: 2 },
         { min: 0, size: 1 }
     ]);
-
-
-    // // Alert if page has missing H1
-    // if ($('h1').length === 0) {
-    //     alert('Warning: This page is missing an <h1> tag.');
-    // }
-
-    // // Alert if page has duplicated H1
-    // if ($('h1').length > 1) {
-    //     alert('Warning: This page has duplicated <h1> tags.');
-    // }
-
-    // // Alert if page has duplicated H2
-    // if ($('h2').length > 1) {
-    //     alert('Warning: This page has duplicated <h2> tags.');
-    // }
-
-    // // Alert if there are broken images
-    // $('img').each(function () {
-    //     var img = this;
-    //     // Only check if not already errored
-    //     $(img).one('error', function () {
-    //         alert('Warning: Broken image detected: ' + $(img).attr('src'));
-    //     });
-    //     // For cached images, trigger error if already broken
-    //     if (img.complete && typeof img.naturalWidth !== "undefined" && img.naturalWidth === 0) {
-    //         $(img).trigger('error');
-    //     }
-    // });
-
-    // $(window).on('scroll', function () {
-    //     if ($(window).scrollTop() > 0) {
-    //         $('#mainNavbar').removeClass('fixed-top');
-    //     } else {
-    //         $('#mainNavbar').addClass('fixed-top');
-    //     }
-    // });
 
     var $header = $("header#mainHeader");
     var $toggle = $("button#navbarToggle");
@@ -175,5 +155,11 @@ $(document).ready(function () {
         });
     });
 
+
+    $('#logos_first_row, #logos_second_row').trigger('refresh.owl.carousel');
+
+
+    initLogoCarousel('#logos_first_row');
+    initLogoCarousel('#logos_second_row', { rtl: true }); // Enable right-to-left animation for second row
 
 });
