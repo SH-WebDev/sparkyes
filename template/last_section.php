@@ -1,6 +1,11 @@
-<section class="last_section !pt-0">
+<?php
+$bg_color = $args['bg_color'] ?? '';
+$padding_top = $args['padding_top'] ?? '!pt-0';
+$main_content_class = $args['main_content_class'] ?? '';
+?>
+<section class="last_section <?= esc_attr($padding_top); ?>" style="<?= $bg_color ? 'background-color:' . esc_attr($bg_color) . ';' : '' ?>">
     <div class="wrapper">
-        <div class="content md:py-[150px] py-[100px] md:px-[30px] px-[20px] relative shadow-[0_4px_15px_rgba(0,0,0,0.05)]">
+        <div class="<?= esc_attr($main_content_class); ?> md:py-[150px] py-[100px] md:px-[30px] px-[20px] relative shadow-[0_4px_15px_rgba(0,0,0,0.05)]">
             <div class="max-w-[695px] mx-auto flex flex-col items-center">
             <h2 class="text-center">Lorem ipsum dolor sit </h2>
             <p class="text-center">Lorem ipsum dolor sit amet consectetur. Mauris habitant ac consequat risus urna ut quisque rhoncus. Tristique diam vitae mattis diam nunc vitae tincidunt donec diam.</p>

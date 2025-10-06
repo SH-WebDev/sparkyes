@@ -7,6 +7,11 @@ $banner_data = [
 ];
 get_template_part('template/banner', null, $banner_data);
 ?>
-
+<?= get_template_part('template/flexible-content', null, ['post_id' => get_the_ID()]);
+$args = [
+    'bg_color' => '#FFFAF5',
+    'main_content_class' => 'bg-white content',
+];
+get_template_part('template/last_section', null, $args) ?>
 <?php get_footer(); ?>
 .

@@ -80,7 +80,6 @@ get_template_part('template/banner', null, $banner_data);
                 </button>
             </div>
 
-
         </div>
     </div>
 </section>
