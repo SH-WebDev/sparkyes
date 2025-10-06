@@ -69,3 +69,82 @@ require_once get_template_directory() . '/functions/dequeue_wp_block_library_css
 require_once get_template_directory() . '/functions/minify_html_output.php';
 require_once get_template_directory() . '/functions/assets.php';
 
+
+// --- Ajax: fetch Spotify album tracks via server (keeps secrets safe)
+add_action('wp_ajax_get_spotify_tracks', 'theme_get_spotify_tracks');
+add_action('wp_ajax_nopriv_get_spotify_tracks', 'theme_get_spotify_tracks');
+
+function theme_get_spotify_tracks()
+{
+    $album_id = isset($_GET['album_id']) ? sanitize_text_field($_GET['album_id']) : '';
+    $page    = max(1, intval($_GET['page'] ?? 1));
+    $limit   = min(50, max(1, intval($_GET['limit'] ?? 9)));
+    $market  = sanitize_text_field($_GET['market'] ?? 'US');
+    if (!$album_id) wp_send_json_error(['message' => 'Missing album_id'], 400);
+
+    // get cached app token
+    $token = get_transient('spotify_app_token');
+    if (!$token) {
+        $response = wp_remote_post('https://accounts.spotify.com/api/token', [
+            'headers' => ['Content-Type' => 'application/x-www-form-urlencoded'],
+            'body'    => [
+                'grant_type'    => 'client_credentials',
+                'client_id'     => SPOTIFY_CLIENT_ID,
+                'client_secret' => SPOTIFY_CLIENT_SECRET,
+            ],
+            'timeout' => 20,
+        ]);
+        if (is_wp_error($response)) wp_send_json_error(['message' => $response->get_error_message()], 500);
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (empty($data['access_token'])) wp_send_json_error(['message' => 'Token failure'], 500);
+        $token = $data['access_token'];
+        set_transient('spotify_app_token', $token, intval($data['expires_in'] ?? 3600) - 30);
+    }
+
+    $offset = ($page - 1) * $limit;
+    $url = add_query_arg([
+        'limit'  => $limit,
+        'offset' => $offset,
+        'market' => $market,
+    ], "https://api.spotify.com/v1/albums/{$album_id}/tracks");
+
+    $rsp = wp_remote_get($url, ['headers' => ['Authorization' => "Bearer $token"], 'timeout' => 20]);
+    if (is_wp_error($rsp)) wp_send_json_error(['message' => $rsp->get_error_message()], 500);
+
+    $json = json_decode(wp_remote_retrieve_body($rsp), true);
+    if (empty($json['items'])) wp_send_json_success(['items' => [], 'total' => 0, 'page' => $page, 'limit' => $limit]);
+
+    // Get album info for image
+    $album_url = "https://api.spotify.com/v1/albums/{$album_id}";
+    $album_response = wp_remote_get($album_url, ['headers' => ['Authorization' => "Bearer $token"], 'timeout' => 20]);
+    $album_data = json_decode(wp_remote_retrieve_body($album_response), true);
+    $album_image = $album_data['images'][0]['url'] ?? '';
+    
+    $items = array_map(function ($track) use ($album_image, $album_data) {
+        return [
+            'id' => $track['id'],
+            'name' => $track['name'],
+            'description' => 'Artist: ' . implode(', ', array_column($track['artists'], 'name')),
+            'image' => $album_image,
+            'audio_preview_url' => $track['preview_url'] ?? '',
+            'external_url' => $track['external_urls']['spotify'] ?? '',
+            'release_date' => $album_data['release_date'] ?? '',
+            'duration_ms' => intval($track['duration_ms'] ?? 0),
+        ];
+    }, $json['items']);
+
+    wp_send_json_success([
+        'items' => $items,
+        'total' => intval($json['total'] ?? count($items)),
+        'page'  => $page,
+        'limit' => $limit,
+    ]);
+}
+
+// --- Enqueue the frontend script and pass ajax url
+add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_script('podcast-grid', get_template_directory_uri() . '/inc/js/podcast-grid.js', [], null, true);
+    wp_localize_script('podcast-grid', 'PodcastGrid', [
+        'ajaxUrl' => admin_url('admin-ajax.php'),
+    ]);
+});

@@ -8,7 +8,20 @@ $css_path = get_stylesheet_directory_uri() . '/inc/css'; ?>
     <title><?php wp_title() ?></title>
     <link rel="stylesheet" href="<?php echo get_stylesheet_directory_uri(); ?>/src/output.css">
     <?php wp_head(); ?>
-    
+    <!-- Google tag (gtag.js) -->
+    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-J6Y57GS1JK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+
+        gtag('config', 'G-J6Y57GS1JK');
+    </script> -->
+
+
 </head>
 
 <body <?php echo body_class(); ?>>
@@ -36,7 +49,7 @@ $css_path = get_stylesheet_directory_uri() . '/inc/css'; ?>
                             $classes = empty($item->classes) ? array() : (array) $item->classes;
                             $classes[] = 'py-[10px] lg:py-[38px] relative';
                             $class_names = join(' ', apply_filters('nav_menu_css_class', array_filter($classes), $item, $args, $depth));
-                            $class_names = $class_names ? ' class="' . esc_attr($class_names) . '"' : '';
+                            $class_names = $class_names ? ' class="!list-none ' . esc_attr($class_names) . '"' : '';
                             $output .= '<li' . $class_names . '>';
                             $atts = array();
                             $atts['title']  = ! empty($item->attr_title) ? $item->attr_title : '';

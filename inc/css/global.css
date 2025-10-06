@@ -9,6 +9,10 @@
   --p-text-black: rgba(51, 51, 51, 1);
 }
 
+.text_red {
+  color: var(--red);
+}
+
 h1,
 h2,
 h3 {
@@ -26,9 +30,14 @@ h2+img {
   margin-bottom: 30px;
 }
 
-p {
+p,
+li {
   font-family: "DM Sans", sans-serif;
   line-height: 150%;
+}
+
+li{
+  list-style-type: disc;
 }
 
 header#mainHeader.header-open {

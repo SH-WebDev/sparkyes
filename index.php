@@ -51,7 +51,7 @@ $home_url = get_home_url();
                     <button type="button" class="owl_button" onclick="changeBannerBg(5)"></button>
                 </div>
             </div>
-            <div class="soc_med flex gap-x-[15px] align-center">
+            <div class="soc_med flex gap-x-[15px] items-c">
                 <a href="http://fb.com/sparkyesph" target="_blank" rel="noopener noreferrer" class="flex-center-center" aria-label="Facebook">
                     <?php
                     echo file_get_contents($img_path . '/facebook.svg');
@@ -74,13 +74,13 @@ $home_url = get_home_url();
 
 <section class="core_programs">
     <div class="wrapper">
-        <div class="header flex align-center justify-between gap-x-[50px] gap-y-[30px] flex-wrap mb-60 !flex-direction-row">
+        <div class="header flex items-center justify-between gap-x-[50px] gap-y-[30px] flex-wrap mb-60 !flex-direction-row">
             <div class="left_content">
                 <h2>Core Programs</h2>
                 <p>Our core programs are designed to address real-world challenges in leadership, collaboration, and professional growth. Each offering is built on experiential learning principles, ensuring relevance, engagement, and long-term impact for individuals and organizations.</p>
             </div>
             <div class="right_content">
-                <div class="group_btn flex align-center gap-x-[20px]">
+                <div class="group_btn flex items-c gap-x-[20px]">
                     <button type="button" class="prev flex item-center justify-center">
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="17" viewBox="0 0 15 17" fill="none">
                             <path d="M0.500001 8.5L14.75 0.27276L14.75 16.7272L0.500001 8.5Z" fill="white" />

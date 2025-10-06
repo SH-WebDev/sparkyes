@@ -23,14 +23,30 @@ function enqueue_custom_theme_scripts()
         null, // No version number
         true  // Load in footer
     );
-}
-add_action('wp_enqueue_scripts', 'enqueue_custom_theme_scripts');
 
-function enqueue_owl_carousel_for_about_us()
+    // Enqueue Flowbite CSS
+    // wp_enqueue_style(
+    //     'flowbite-css',
+    //     'https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css',
+    //     array(),
+    //     '2.3.0',
+    //     'all'
+    // );
+
+    // Enqueue Flowbite JS
+    wp_enqueue_script(
+        'flowbite-js',
+        get_stylesheet_directory_uri() . '/inc/js/flowbite.js',
+        array(),
+        '2.3.0',
+        true
+    );
+}
+
+function enqueue_owl_carousel()
 {
-    // Use is_page() with the page slug, title, or ID.
-    // Using the slug 'about-us' is a common and reliable method.
-    if (is_page('about-us')) {
+    // Enqueue Owl Carousel on homepage and about-us page where logo carousel is used
+    if (is_front_page() || is_home() || is_page('about-us')) {
         // Enqueue Owl Carousel CSS
         wp_enqueue_style(
             'owl-carousel-css',
@@ -51,10 +67,12 @@ function enqueue_owl_carousel_for_about_us()
         wp_enqueue_script(
             'owl-carousel-js',
             get_template_directory_uri() . '/inc/js/owl.carousel.min.js',
-            array('jquery'), // Owl Carousel depends on jQuery
+            array('custom-jquery'), // Use the custom jQuery to ensure proper order
             '2.3.4',
             true // Load script in the footer
         );
     }
 }
-add_action('wp_enqueue_scripts', 'enqueue_owl_carousel_for_about_us');
+add_action('wp_enqueue_scripts', 'enqueue_owl_carousel');
+
+add_action('wp_enqueue_scripts', 'enqueue_custom_theme_scripts');

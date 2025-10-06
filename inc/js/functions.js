@@ -94,7 +94,13 @@ $(document).ready(function () {
         }
     });
 
-    setEqualHeightForSection('section.blogs,section.core_programs', 'h3', [
+    setEqualHeightForSection('section.core_programs', 'h3', [
+        { min: 1200, size: 4 },
+        { min: 992, size: 3 },
+        { min: 768, size: 2 },
+        { min: 0, size: 1 }
+    ]);
+    setEqualHeightForSection('section.blogs', 'h3', [
         { min: 1200, size: 4 },
         { min: 992, size: 3 },
         { min: 768, size: 2 },
@@ -156,10 +162,19 @@ $(document).ready(function () {
     });
 
 
-    $('#logos_first_row, #logos_second_row').trigger('refresh.owl.carousel');
+    // Only initialize logo carousel if the elements exist on the page
+    if ($('#logos_first_row').length > 0) {
+        initLogoCarousel('#logos_first_row');
+    }
+    if ($('#logos_second_row').length > 0) {
+        initLogoCarousel('#logos_second_row', { rtl: true }); // Enable right-to-left animation for second row
+    }
 
+    // Trigger refresh only if carousels exist
+    if ($('#logos_first_row, #logos_second_row').length > 0) {
+        $('#logos_first_row, #logos_second_row').trigger('refresh.owl.carousel');
+    }
 
-    initLogoCarousel('#logos_first_row');
-    initLogoCarousel('#logos_second_row', { rtl: true }); // Enable right-to-left animation for second row
+    $("#banner_content").css('padding-top', $('header#mainHeader').outerHeight() + 'px');
 
 });

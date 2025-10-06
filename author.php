@@ -1,7 +1,7 @@
 <?php get_header() ?>
-<section class="author">
+<section class="author bg-gradient-to-b from-[#FFFEFD] to-[#FFF3E5]">
     <div class="wrapper">
-        <div class="flex flex-col max-w-[1256px] mx-auto">
+        <div class="max-w-[1256px] mx-auto">
             <div class="author_image justify-center flex">
                 <?php
                 $author_id = get_query_var('author');
@@ -26,10 +26,8 @@
                 }
                 ?>
             </div>
-            <h2 class="text-center">Lorem ipsum dolor sit amet consectetur</h2>
-            <p class="text-center">Lorem ipsum dolor sit amet consectetur. Aliquet in vestibulum a scelerisque facilisis tellus. Viverra vitae pulvinar tellus quam mattis. Nisi arcu a aenean cras. At scelerisque enim pulvinar sed elementum semper.</p>
-            <p class="text-center mb-60">Eget ipsum nam id imperdiet quis hac amet ipsum eget. Quis pellentesque praesent proin porta vitae. Tristique aliquet adipiscing tempor metus posuere. Felis mus et fringilla pellentesque quis augue. Ut quam viverra nunc vel orci. In aliquam integer rutrum accumsan tortor aliquam sed. Nisl diam tristique nunc eget dui vitae ac nunc euismod. Turpis neque sed tempor dignissim.</p>
-            <div class="soc_med">
+            <?= get_field('other_content', 'user_' . $author_id); ?>
+            <div class="soc_med mt-[30px] md:mt-[50px] lg:mt-[60px]">
                 <div class="flex-col flex items-center gap-y-[15px] justify-center">
                     <span class="text-center font-bold">Follow Me on My Socials</span>
                     <div class="icons flex items-center gap-x-[10px]">

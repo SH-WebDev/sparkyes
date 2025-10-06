@@ -1,3 +1,87 @@
-<?php get_header(); ?>
+<?php get_header();
+$banner_data = [
+    'header' => get_field('header'),
+    'content' => get_field('content'),
+    'background_image' => get_field('background_image'),
+];
+get_template_part('template/banner', null, $banner_data);
+?>
+<section class="podcast_content">
+    <div class="wrapper">
+        <div class="flex flex-wrap">
+            <div class="w-full header mx-auto max-w-[640px]">
+                <h2 class="text-center">Lorem ipsum dolor sit amet </h2>
+                <p class="text-center">Lorem ipsum dolor sit amet consectetur. Faucibus porttitor nisl mattis mi. Aliquam morbi ultrices lectus leo pharetra orci.</p>
+            </div>
+            <div class="w-full mb-60">
+                <div class="mx-auto max-w-[900px]">
+                    <ul class="flex flex-wrap gap-x-[30px] justify-center mb-10" role="tablist" id="podcast-tabs">
+                        <?php
+                        // Define the list of album IDs
+                        $album_ids = [
+                            '4gCNyS7pidfK3rKWhB3JOY',
+                            '7p1fX8aUySrBdx4WSYspOu',
+                            '2sWX3HYnZjPZ9MrH6MFsBt',
+                            '1gMxiQQSg5zeu4htBosASY',
+                        ];
 
+                        // A function to get album details from an API.
+                        // Note: This is a conceptual example. You'll need to implement the actual API call,
+                        // including authentication (e.g., getting a Spotify access token).
+                        function get_album_title_from_api($album_id) {
+                            // This is a placeholder. In a real scenario, you would make an HTTP request.
+                            // For example, with Spotify, the endpoint might be 'https://api.spotify.com/v1/shows/' . $album_id
+                            // You would use wp_remote_get() in WordPress to make the API call.
+                            // For this example, we'll use a static map for demonstration.
+                            $album_titles = [
+                                '4gCNyS7pidfK3rKWhB3JOY' => 'Team Building Strategies',
+                                '7p1fX8aUySrBdx4WSYspOu' => 'Leadership & Culture',
+                                '2sWX3HYnZjPZ9MrH6MFsBt' => 'Remote & Hybrid',
+                                '1gMxiQQSg5zeu4htBosASY' => 'Personal Growth',
+                            ];
+
+                            return isset($album_titles[$album_id]) ? $album_titles[$album_id] : 'Unknown Title';
+                        }
+
+                        $is_first = true; // To set the 'active' class on the first item
+                        foreach ($album_ids as $id) :
+                            $title = get_album_title_from_api($id);
+                            $active_class = $is_first ? 'active' : '';
+                            $aria_selected = $is_first ? 'true' : 'false';
+                        ?>
+                            <li class="!list-none" role="presentation">
+                                <button class="font-light text-[16px] hover:transition-all duration-500 ease-in-out <?php echo $active_class; ?>" role="tab" aria-selected="<?php echo $aria_selected; ?>" data-album-id="<?php echo esc_attr($id); ?>">
+                                    <?php echo esc_html($title); ?>
+                                </button>
+                            </li>
+                        <?php
+                            $is_first = false; // Unset for subsequent items
+                        endforeach;
+                        ?>
+                    </ul>
+                </div>
+            </div>
+            <div id="podcast-grid" class="grid_box_3 gap-[24px] w-full mb-60"></div>
+
+            <!-- Numbered pagination -->
+            <div class="flex items-center mx-auto gap-x-[17px]" id="podcast-pager">
+                <button id="pg-prev" class="px-[8px] py-[10px]" aria-label="Previous">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="17" viewBox="0 0 10 17" fill="none">
+                        <path d="M8.01844 16.6636L0.253469 9.12797C0.161303 9.03826 0.0958652 8.94107 0.0571556 8.83641C0.018446 8.73175 -0.000601545 8.61961 1.29147e-05 8.5C1.29356e-05 8.38039 0.0193678 8.26825 0.0580774 8.16359C0.0967871 8.05893 0.161918 7.96174 0.253469 7.87203L8.01844 0.313985C8.23349 0.104663 8.50231 1.48659e-06 8.82489 1.54299e-06C9.14747 1.59939e-06 9.42397 0.112139 9.65438 0.336413C9.8848 0.560688 10 0.822341 10 1.12137C10 1.42041 9.88479 1.68206 9.65438 1.90633L2.88019 8.5L9.65438 15.0937C9.86943 15.303 9.97696 15.5611 9.97696 15.8679C9.97696 16.1747 9.86175 16.4399 9.63134 16.6636C9.40092 16.8879 9.1321 17 8.82489 17C8.51767 17 8.24885 16.8879 8.01844 16.6636Z" fill="#FF4314" />
+                    </svg>
+                </button>
+                <div id="pg-numbers" class="flex items-center gap-x-[10px] justify-center">
+                    <!-- Page numbers will be generated by JavaScript -->
+                </div>
+                <button id="pg-next" class="px-[8px] py-[10px]" aria-label="Next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="10" height="17" viewBox="0 0 10 17" fill="none">
+                        <path d="M1.98156 0.336412L9.74653 7.87203C9.8387 7.96174 9.90413 8.05893 9.94284 8.16359C9.98155 8.26825 10.0006 8.38039 9.99999 8.5C9.99999 8.61961 9.98063 8.73175 9.94192 8.83641C9.90321 8.94107 9.83808 9.03826 9.74653 9.12797L1.98156 16.686C1.76651 16.8953 1.49769 17 1.17511 17C0.852531 17 0.576034 16.8879 0.345619 16.6636C0.115205 16.4393 -1.83546e-06 16.1777 -1.80932e-06 15.8786C-1.78317e-06 15.5796 0.115205 15.3179 0.345619 15.0937L7.11981 8.5L0.345621 1.90633C0.130567 1.69701 0.0230402 1.43894 0.0230403 1.13214C0.0230403 0.82533 0.138248 0.560086 0.368662 0.336412C0.599077 0.112136 0.867894 -7.98354e-07 1.17511 -7.71496e-07C1.48233 -7.44638e-07 1.75115 0.112136 1.98156 0.336412Z" fill="#FF4314" />
+                    </svg>
+                </button>
+            </div>
+
+
+        </div>
+    </div>
+</section>
 <?php get_footer(); ?>
