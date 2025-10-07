@@ -111,7 +111,7 @@ get_template_part('template/banner', null, $banner_data);
                             if (strpos($link, 'current') !== false) {
                                 $link = str_replace('page-numbers current', 'page-numbers current text-[#FF4314]', $link);
                             }
-                            $pagination_html .= '<li class="pagination-item">' . $link . '</li>';
+                            $pagination_html .= '<li class="pagination-item !list-none">' . $link . '</li>';
                         }
                         $pagination_html .= '</ul>';
                         echo $pagination_html;

@@ -34,8 +34,8 @@
                                     $alt_text = pathinfo($logo_path, PATHINFO_FILENAME);
                                     // Get image dimensions
                                     $img_size = @getimagesize($logo_path);
-                                    $img_width = $img_size ? $img_size[0] : '';
-                                    $img_height = $img_size ? $img_size[1] : '';
+                                    $img_width = $img_size ? $img_size[0] : 0;
+                                    $img_height = $img_size ? $img_size[1] : 0;
                                     $width_attr = $img_width ? 'width="' . intval($img_width) . '"' : '';
                                     $height_attr = $img_height ? 'height="' . intval($img_height) . '"' : '';
                                     echo '<div class="logo_item" style="width:' . intval($img_width + 60) . 'px;">';
@@ -87,8 +87,8 @@
                                     $alt_text = pathinfo($logo_path, PATHINFO_FILENAME);
                                     // Get image dimensions
                                     $img_size = @getimagesize($logo_path);
-                                    $img_width = $img_size ? $img_size[0] : '';
-                                    $img_height = $img_size ? $img_size[1] : '';
+                                    $img_width = $img_size ? $img_size[0] : 0;
+                                    $img_height = $img_size ? $img_size[1] : 0;
                                     $width_attr = $img_width ? 'width="' . intval($img_width) . '"' : '';
                                     $height_attr = $img_height ? 'height="' . intval($img_height) . '"' : '';
                                     echo '<div class="logo_item" style="width:' . intval($img_width + 60) . 'px;">';
