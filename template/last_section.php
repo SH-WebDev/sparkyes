@@ -2,14 +2,18 @@
 $bg_color = $args['bg_color'] ?? '';
 $padding_top = $args['padding_top'] ?? '!pt-0';
 $main_content_class = $args['main_content_class'] ?? '';
+$header = $args['header'] ?? 'Lorem ipsum dolor sit ';
+$content = $args['content'] ?? 'Lorem ipsum dolor sit amet consectetur. Mauris habitant ac consequat risus urna ut quisque rhoncus. Tristique diam vitae mattis diam nunc vitae tincidunt donec diam.';
+$is_html = ($content !== strip_tags($content));
+$content_width = $args['content_width'] ??'max-w-[695px]';
 ?>
 <section class="last_section <?= esc_attr($padding_top); ?>" style="<?= $bg_color ? 'background-color:' . esc_attr($bg_color) . ';' : '' ?>">
     <div class="wrapper">
         <div class="<?= esc_attr($main_content_class); ?> md:py-[150px] py-[100px] md:px-[30px] px-[20px] relative shadow-[0_4px_15px_rgba(0,0,0,0.05)]">
-            <div class="max-w-[695px] mx-auto flex flex-col items-center">
-            <h2 class="text-center">Lorem ipsum dolor sit </h2>
-            <p class="text-center">Lorem ipsum dolor sit amet consectetur. Mauris habitant ac consequat risus urna ut quisque rhoncus. Tristique diam vitae mattis diam nunc vitae tincidunt donec diam.</p>
-            <a href="<?= get_home_url(); ?>/contact-us/" target="_blank" rel="noopener noreferrer" class="red_btn">Contact Us Now</a>
+            <div class="<?= esc_attr($content_width); ?> mx-auto flex flex-col items-center">
+                <h2 class="text-center"><?= esc_html($header); ?></h2>
+                <?= $is_html ? "<p class=\"text-center\">$content</p>" : "<p class=\"text-center\">" . esc_html($content) . "</p>"; ?>
+                <a href="<?= get_home_url(); ?>/contact-us/" target="_blank" rel="noopener noreferrer" class="red_btn">Contact Us Now</a>
             </div>
         </div>
     </div>

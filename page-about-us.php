@@ -5,10 +5,10 @@ $banner_data = [
     'header' => get_field('header'),
     'content' => get_field('content'),
     'background_image' => get_field('background_image'),
+    'banner_content' => 'my-[100px] max-w-[776px]'
 ];
 get_template_part('template/banner', null, $banner_data);
 ?>
-<link rel="stylesheet" href="<?php echo get_template_directory_uri(); ?>/inc/css/about_us.css">
 <section class="about_us bg-[#FFFEFD]">
     <div class="wrapper">
         <div class="flex items-center flex-wrap">

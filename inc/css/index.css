@@ -142,27 +142,12 @@ section.banner .soc_med a {
     background: rgba(255, 255, 255, 0.15);
 }
 
-section.core_programs .item {
-    background: #FFF url('../../assets/img/homepage/box_bg.png')no-repeat top right/143px;
-    box-shadow: 0px 4px 15px 0px rgba(0, 0, 0, 0.05);
-}
-
 section.core_programs .svg img {
     width: 16px;
     height: 16px;
     object-fit: contain;
 }
 
-section.core_programs .svg {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 2px;
-    background: rgba(255, 67, 20, 0.05);
-    margin-bottom: 20px;
-}
 
 section.core_programs .owl-stage-outer {
     padding: 10px 0;

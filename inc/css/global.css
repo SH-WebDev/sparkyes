@@ -36,7 +36,7 @@ li {
   line-height: 150%;
 }
 
-li{
+li {
   list-style-type: disc;
 }
 
@@ -99,4 +99,10 @@ section .owl-theme .owl-nav.disabled+.owl-dots {
 
 .top_right_bg {
   background: #FFF url('../../assets/img/homepage/box_bg.png') no-repeat top right/143px;
+}
+
+
+.item {
+  background: #FFF url('../../assets/img/homepage/box_bg.png') no-repeat top right/143px;
+  box-shadow: 0px 4px 15px 0px rgba(0, 0, 0, 0.05);
 }

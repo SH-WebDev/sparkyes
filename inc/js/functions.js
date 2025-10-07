@@ -93,19 +93,31 @@ $(document).ready(function () {
             });
         }
     });
+    // Tailwind breakpoints: sm: 640px, md: 768px, lg: 1024px, xl: 1280px
+    var commonBreakpoints_4_cards = [
+        { min: 1280, size: 4 }, // xl
+        { min: 1024, size: 3 }, // lg
+        { min: 768, size: 2 },  // md
+        { min: 0, size: 1 }     // base
+    ];
+    setEqualHeightForSection('section.blogs', 'h3', commonBreakpoints_4_cards);
+    setEqualHeightForSection('section.core_programs', 'h3', commonBreakpoints_4_cards);
+    setEqualHeightForSection('section.how_we_spark', 'h3', commonBreakpoints_4_cards);
 
-    setEqualHeightForSection('section.core_programs', 'h3', [
-        { min: 1200, size: 4 },
-        { min: 992, size: 3 },
-        { min: 768, size: 2 },
-        { min: 0, size: 1 }
-    ]);
-    setEqualHeightForSection('section.blogs', 'h3', [
-        { min: 1200, size: 4 },
-        { min: 992, size: 3 },
-        { min: 768, size: 2 },
-        { min: 0, size: 1 }
-    ]);
+    var commonBreakpoints_3_cards = [
+        { min: 1024, size: 3 }, // lg
+        { min: 768, size: 2 },  // md
+        { min: 0, size: 1 }     // base
+    ];
+    setEqualHeightForSection('section.why_hire_another_company', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.some_blogs', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.other_blogs', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.related_blogs', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.search_results', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.our_coaches', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.podcast_content', 'h3', commonBreakpoints_3_cards);
+    setEqualHeightForSection('section.why_hire_another_company', 'h3', commonBreakpoints_3_cards);
+
 
     var $header = $("header#mainHeader");
     var $toggle = $("button#navbarToggle");
