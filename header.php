@@ -6,7 +6,6 @@ $css_path = get_stylesheet_directory_uri() . '/inc/css'; ?>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php wp_title() ?></title>
-    <link rel="stylesheet" href="<?php echo get_stylesheet_directory_uri(); ?>/src/output.css">
     <?php wp_head(); ?>
     <!-- Google tag (gtag.js) -->
     <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-J6Y57GS1JK"></script>

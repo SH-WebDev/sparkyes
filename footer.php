@@ -1,7 +1,7 @@
 <?php $img_path = get_stylesheet_directory() . '/assets/img/homepage'; ?>
 <footer>
     <div class="wrapper">
-        <div class="flex flex-wrap xl:flex-nowrap justify-between gap-[50px]">
+        <div class="flex flex-wrap xl:flex-nowrap justify-between lg:gap-[50px] md:gap-[40px] gap-[30px]">
             <div class="xxl:w-5/12 xl:w-4/12">
                 <div class="footer_content xl:max-w-[640px] flex flex-col max-[575px]:items-center items-start">
                     <?php
@@ -46,7 +46,7 @@
                     ]);
                     ?>
                 </div>
-                <div class="max-w-[273px] min-w-[200px] flex flex-col max-[575px]:items-center w-full max-[575px]:mx-auto max-[575px]:text-center">
+                <div class="max-w-[280px] min-w-[200px] flex flex-col max-[575px]:items-center w-full max-[575px]:mx-auto max-[575px]:text-center">
                     <div class="core_programs">
                         <span class="header block mb-4 font-[700] text-[16px] text-white">Core Programs</span>
                         <?php
@@ -77,9 +77,9 @@
                 </div>
             </div>
         </div>
-        <div class="w-full mt-[60px]">
+        <div class="w-full xl:mt-[60px] lg:mt-[50px] md:mt-[40px] mt-[30px]">
             <div class="copy_write flex flex-col md:flex-row items-center justify-between">
-                <p class="!text-white text-center md:text-left mb-4 md:mb-0">Copyright © <?= date("Y") ?> <a target="_blank" href="https://seo-hacker.com/sitemap.xml/" title="SEO Hacker Blog" class="!underline">SEO Hacker</a>. Optimized and maintained by <a target="_blank" href="https://sean.si/" class="!underline">Sean Si</a> of <a target="_blank" href="https://seo-hacker.net/" class="!underline">SEO Hacker</a></p>
+                <p class="!text-white text-center md:text-left mb-0!">Copyright © <?= date("Y") ?> <a target="_blank" href="https://seo-hacker.com/sitemap.xml/" title="SEO Hacker Blog" class="!underline">SEO Hacker</a>. Optimized and maintained by <a target="_blank" href="https://sean.si/" class="!underline">Sean Si</a> of <a target="_blank" href="https://seo-hacker.net/" class="!underline">SEO Hacker</a></p>
                 <div class="left_content flex items-center space-x-2">
                     <a href="<?= get_home_url(); ?>/terms-and-conditions/" target="_blank" rel="noopener noreferrer" class="hover:underline">Terms and Conditions</a>
                     <span class="text-white">|</span>

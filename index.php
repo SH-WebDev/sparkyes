@@ -103,7 +103,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Team Building <br class="d-none d-sm-block"> Activities',
                     'desc' => 'Designing interactive, results-oriented experiences that strengthen communication, trust, and alignment within teams.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/team-building-facilitator-philippines',
                     'link_text' => 'Learn More'
                 ],
                 [
@@ -112,7 +112,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Organizational Development',
                     'desc' => 'Helping organizations improve structures, systems, and culture through data-informed strategies and facilitated change.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/organizational-development',
                     'link_text' => 'Learn More'
                 ],
                 [
@@ -121,7 +121,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Micro-Credentials Certification',
                     'desc' => 'Offering industry-relevant certifications for individuals and teams seeking formal recognition of specialized skills.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/micro-credential-certification',
                     'link_text' => 'Learn More'
                 ],
                 [
@@ -130,7 +130,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Culture and Leadership Formation',
                     'desc' => 'Developing values-based leadership and intentional workplace culture through immersive, reflective training experiences.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/culture-and-leadership-formation',
                     'link_text' => 'Learn More'
                 ],
                 [
@@ -139,7 +139,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Continuing Professional <br class="d-none d-sm-block"> Development',
                     'desc' => 'Providing accredited learning pathways that support lifelong growth and professional relevance.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/continuing-professional-development',
                     'link_text' => 'Learn More'
                 ],
                 [
@@ -148,7 +148,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Youth Development',
                     'desc' => 'Empowerment-focused programs that equip young people with skills for leadership, resilience, and future readiness.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/youth-development-programs',
                     'link_text' => 'Learn More'
                 ],
 
@@ -158,7 +158,7 @@ $home_url = get_home_url();
                     'img_class' => '',
                     'title' => 'Personal Development <br class="d-none d-sm-block"> Training',
                     'desc' => 'Training sessions designed to build confidence, self-awareness, and essential life skills for personal and professional success.',
-                    'link' => $home_url . '/',
+                    'link' => $home_url . '/personal-developement-training-philippines',
                     'link_text' => 'Learn More'
                 ],
             ];
