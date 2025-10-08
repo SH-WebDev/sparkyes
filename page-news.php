@@ -13,7 +13,7 @@ get_template_part('template/banner', null, $banner_data);
         <div class="grid_box_3 gap-[24px] w-full">
             <?php
             $args = [
-                'post_type' => 'post',
+                'post_type' => 'news',
                 'posts_per_page' => 3,
                 'post_status' => 'publish',
             ];
@@ -52,6 +52,7 @@ get_template_part('template/banner', null, $banner_data);
                 <div class="search">
                     <form action="<?php echo esc_url(home_url('/')); ?>" method="get" class="flex items-center p-[15px] rounded-[2px] border border-[#878787] border-solid">
                         <input type="text" name="s" placeholder="Search" class="search_input !p-0 !border-0" value="<?php echo get_search_query(); ?>">
+                        <input type="hidden" name="search_context" value="news">
                         <button type="submit" class="search_button">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="21" viewBox="0 0 20 21" fill="none">
                                 <path d="M8.755 11.7421C6.415 9.40207 6.415 5.60207 8.755 3.25207C11.095 0.91207 14.895 0.91207 17.245 3.25207C19.585 5.59207 19.585 9.39207 17.245 11.7421C14.905 14.0821 11.105 14.0821 8.755 11.7421Z" fill="#E5E5E5" stroke="#E5E5E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

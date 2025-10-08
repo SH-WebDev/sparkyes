@@ -9,7 +9,7 @@ $banner_data = [
 ];
 get_template_part('template/banner', null, $banner_data);
 ?>
-<section class="about_us bg-[#FFFEFD]">
+<section class="bg-[#FFFEFD]" id="about_us">
     <div class="wrapper">
         <div class="flex items-center flex-wrap">
             <div class="w-6/12 hidden lg:block">
@@ -50,12 +50,12 @@ get_template_part('template/banner', null, $banner_data);
             </div>
 
             <div class="md:grid grid-cols-4 grid-rows-4 gap-[24px] w-full flex flex-col">
-                <div class="col-span-2 flex flex-col gap-y-[20px] justify-end row-span-2 box_shadow top_right_bg">
+                <div class="col-span-2 flex flex-col gap-y-[20px] justify-end row-span-2 box_shadow top_right_bg p-[20px] md:p-[30px]">
                     <?= file_get_contents("{$img_path}/Mission.svg"); ?>
                     <h3>Mission</h3>
                     <p>To spark organizational transformation by empowering a multi-generational workforce for sustainable growth.</p>
                 </div>
-                <div class="col-span-2 flex flex-col gap-y-[20px] justify-end row-span-2 box_shadow top_right_bg col-start-1 row-start-3">
+                <div class="col-span-2 flex flex-col gap-y-[20px] justify-end row-span-2 box_shadow top_right_bg p-[20px] md:p-[30px] col-start-1 row-start-3">
                     <?= file_get_contents("{$img_path}/Vision.svg"); ?>
                     <h3>Vision</h3>
                     <p>To be the first choice for organizations seeking innovative and engaging L&D solutions.</p>
@@ -124,11 +124,24 @@ get_template_part('template/banner', null, $banner_data);
     </div>
 </section>
 
-<?= get_template_part('template/logo_carousel') ?>
+<section class="we_work_width">
+    <div class="wrapper">
+        <div class="flex flex-col">
+            <div class="w-full">
+                <div class="header flex-center-center flex-col mx-auto mb-60 max-w-[650px]">
+                    <h2 class="text-center">We’ve Worked With</h2>
+                    <p class="text-center">SPARK partners with organizations across industries—from corporations and startups to schools and non-profits—to deliver meaningful, results-driven learning experiences. Our growing network of clients reflects our commitment to tailored solutions, long-term collaboration, and sustainable impact.</p>
+                </div>
+            </div>
+            <?= get_template_part('template/logo_carousel') ?>
+        </div>
+</section>
 
-<?= get_template_part('template/last_section') ?>
-
-
-
-
-<?php get_footer(); ?>
+<?php
+$args = [
+    'bg_color' => 'white',
+    'main_content_class' => 'bg-white content',
+    'padding_top' => '!unset',
+];
+get_template_part('template/last_section', null, $args);
+get_footer(); ?>

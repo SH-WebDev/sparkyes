@@ -16,7 +16,7 @@
         }
     }
 
-    section.main_content h2:last-of-type {
+    section.main_content h2:last-of-type:not(:first-child) {
         margin: 60px 0 15px 0;
 
         @media (width < 991px) {
@@ -49,7 +49,7 @@
             $author_bio = get_the_author_meta('description', $author_id);
             $author_link = get_author_posts_url($author_id);
             ?>
-            <div class="author-container relative group w-fit">
+            <div class="author-container w-[300px] relative group">
                 <div class="author flex items-center gap-x-[10px]">
                     <div class="image">
                         <?php
@@ -65,14 +65,14 @@
                     <p class="name !text-white">Written by <span class="underline font-[700]"><?= esc_html($author_name); ?></span></p>
                 </div>
 
-                <div class="author-tooltip absolute w-fit left-auto right-0 top-0 bg-white rounded-lg shadow-lg p-8 text-center opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-10">
+                <div class="absolute z-10 invisible opacity-0 group-hover:opacity-100 group-hover:visible w-[300px] transition-opacity duration-300 bg-white border border-gray-200 shadow-[0_4px_15px_0_rgba(0,0,0,0.05)] flex flex-col items-center md:p-[30px] p-[20px] rounded-[2px] right-[-250px] top-0 left-auto text-center">
                     <img src="<?= esc_url($author_img); ?>" alt="<?= esc_attr($author_name); ?>" class="w-24 h-24 rounded-full mx-auto mb-4">
-                    <span class="text-sm text-gray-500">Author</span>
-                    <h4 class="text-xl font-bold text-black mt-1 mb-4"><?= esc_html($author_name); ?></h4>
+                    <span class="text-[12px] mb-[10px] text-[#333]">Author</span>
+                    <h4 class="text-[16px] font-bold mb-[30px]"><?= esc_html($author_name); ?></h4>
                     <?php if ($author_bio) : ?>
-                        <p class="text-gray-700 mb-6"><?= esc_html($author_bio); ?></p>
+                        <p class="mb-[30px]"><?= esc_html(wp_trim_words($author_bio, 15, '...')); ?></p>
                     <?php endif; ?>
-                    <a href="<?= esc_url($author_link); ?>" class="inline-block bg-[#FF4314] text-white font-bold py-3 px-6 rounded no-underline hover:bg-opacity-90 transition-colors">Read More</a>
+                    <a href="<?= esc_url($author_link); ?>" class="!w-full red_btn">Read More</a>
                 </div>
             </div>
         </div>

@@ -2,7 +2,7 @@
 
 .red_btn {
     @apply py-[12px] px-[24px] rounded-[2px] bg-[var(--red)] text-white w-fit block text-[16px] not-italic;
-    font-family:"Roboto", sans-serif;
+    font-family: "Roboto", sans-serif;
 
 }
 
@@ -73,6 +73,17 @@ input[type="number"] {
     /* For Firefox */
 }
 
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+textarea {
+    @apply w-full;
+}
+
 form.wpcf7-form.submitting .wpcf7-spinner {
     @apply block;
 }
@@ -96,7 +107,7 @@ ol {
 }
 
 ul+p {
-    margin-top:16px;
+    margin-top: 16px;
 }
 
 input[type="text"],
@@ -137,6 +148,10 @@ h2 {
     @apply not-italic text-[25px] lg:text-[30px] xl:text-[35px] font-[600] leading-normal mb-[15px];
 }
 
+h2:has(+ img) {
+    @apply max-[1024px]:mb-[20px]!;
+}
+
 h3 {
     @apply not-italic text-[20px] lg:text-[22px] xl:text-[24px] font-[600] leading-normal mb-[20px];
 }
@@ -169,14 +184,10 @@ li {
     @apply mx-auto mb-[30px] md:mb-[45px] lg:mb-[60px];
 }
 
-.box_shadow {
-    @apply shadow-[0_4px_15px_0_rgba(0, 0, 0, 0.05)] p-[30px] rounded-[2px]
-}
-
 button[aria-selected="true"][role="tab"] {
     @apply !text-[var(--red)] !font-bold;
 }
 
 button[role="tab"] {
-    @apply !text-[#333];
+    @apply text-[#333]!;
 }

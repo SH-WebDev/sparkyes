@@ -1,6 +1,134 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* DM Sans Font Family - Local Files */
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-SemiBoldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../../assets/fonts/DM Sans/static/DMSans-BoldItalic.ttf') format('truetype');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Mark Font Family - Local Files */
+@font-face {
+    font-family: 'Mark Black';
+    src: url('../../assets/fonts/Mark/Mark-Black.woff2') format('woff2'),
+         url('../../assets/fonts/Mark/Mark-Black.woff') format('woff'),
+         url('../../assets/fonts/Mark/Mark-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mark Black';
+    src: url('../../assets/fonts/Mark/Mark-Black-Italic.woff2') format('woff2'),
+         url('../../assets/fonts/Mark/Mark-Black-Italic.woff') format('woff'),
+         url('../../assets/fonts/Mark/Mark-Black-Italic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mark';
+    src: url('../../assets/fonts/Mark/Mark-Regular.woff2') format('woff2'),
+         url('../../assets/fonts/Mark/Mark-Regular.woff') format('woff'),
+         url('../../assets/fonts/Mark/Mark-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mark';
+    src: url('../../assets/fonts/Mark/Mark-Medium.woff2') format('woff2'),
+         url('../../assets/fonts/Mark/Mark-Medium.woff') format('woff'),
+         url('../../assets/fonts/Mark/Mark-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Mark';
+    src: url('../../assets/fonts/Mark/Mark-Bold.woff2') format('woff2'),
+         url('../../assets/fonts/Mark/Mark-Bold.woff') format('woff'),
+         url('../../assets/fonts/Mark/Mark-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
 
 :root {
   --red: #FF4314;
@@ -64,7 +192,7 @@ header#mainHeader.header-open {
 }
 
 footer span {
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Mark', 'DM Sans', sans-serif;
   font-style: normal;
   line-height: normal;
 }
@@ -105,4 +233,8 @@ section .owl-theme .owl-nav.disabled+.owl-dots {
 .item {
   background: #FFF url('../../assets/img/homepage/box_bg.png') no-repeat top right/143px;
   box-shadow: 0px 4px 15px 0px rgba(0, 0, 0, 0.05);
+}
+
+.wpcf7-response-output{
+  width: 100%;
 }
