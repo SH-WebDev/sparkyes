@@ -6,3 +6,4 @@ cache/
 vendor/
 .env
 .DS_Store
+.vscode/sftp.json
