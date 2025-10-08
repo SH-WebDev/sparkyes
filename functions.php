@@ -67,7 +67,6 @@ require_once get_template_directory() . '/functions/save_active_plugins_list.php
 require_once get_template_directory() . '/functions/wysiwyg_excerpt_meta_box_callback.php';
 require_once get_template_directory() . '/functions/dequeue_wp_block_library_css.php';
 require_once get_template_directory() . '/functions/minify_html_output.php';
-require_once get_template_directory() . '/functions/assets.php';
 
 
 // --- Ajax: fetch Spotify album tracks via server (keeps secrets safe)
@@ -148,3 +147,44 @@ add_action('wp_enqueue_scripts', function () {
         'ajaxUrl' => admin_url('admin-ajax.php'),
     ]);
 });
+
+
+/**
+ * Redirects attachment pages to a post or page with the same slug if one exists.
+ *
+ * This prevents WordPress from showing an attachment page when a post or page
+ * shares the same URL slug as an uploaded image.
+ * 
+ * TEMPORARILY DISABLED - causing conflicts with custom post types
+ */
+function custom_redirect_attachment_to_post()
+{
+    // Disabled to prevent conflicts
+    return;
+    
+    // Only run this for attachment pages, not for posts/pages
+    if (is_attachment()) {
+        global $post;
+        if (isset($post->post_name)) {
+            // Get all public post types
+            $post_types = get_post_types(array('public' => true), 'names');
+            // Remove 'attachment' from the list to avoid conflicts
+            unset($post_types['attachment']);
+            
+            $args = array(
+                'name'           => $post->post_name,
+                'post_type'      => array_values($post_types),
+                'post_status'    => 'publish',
+                'posts_per_page' => 1
+            );
+            $post_query = new WP_Query($args);
+            if ($post_query->have_posts()) {
+                $post_query->the_post();
+                wp_redirect(get_permalink(), 301);
+                exit;
+            }
+            wp_reset_postdata();
+        }
+    }
+}
+add_action('template_redirect', 'custom_redirect_attachment_to_post');

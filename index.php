@@ -352,7 +352,7 @@ $home_url = get_home_url();
             </div>
         </div>
         <div class="w-full">
-            <div class="red_box flex flex-wrap items-center px-30 py-20 gap-[24px] rounded-[2px]">
+            <div class="red_box flex flex-wrap items-center px-[30px] py-[20px] gap-[24px] rounded-[2px] bg-[#FF4314]">
                 <?php
                 $counts = [
                     [
@@ -369,7 +369,7 @@ $home_url = get_home_url();
                     ]
                 ];
                 foreach ($counts as $i => $count): ?>
-                    <div class="count">
+                    <div class="count justify-center">
                         <?php echo file_get_contents($img_path . '/count.svg'); ?>
                         <div class="content gap-y-[12px] flex-col flex pe-[10px]">
                             <span id="count<?= $i + 1 ?>"><?= $count['value'] ?></span>
@@ -381,8 +381,18 @@ $home_url = get_home_url();
         </div>
     </div>
 </section>
-
-<?= get_template_part('template/logo_carousel') ?>
+<section class="we_work_width">
+    <div class="wrapper">
+        <div class="flex flex-col">
+            <div class="w-full">
+                <div class="header flex-center-center flex-col mx-auto mb-60 max-w-[650px]">
+                    <h2 class="text-center">We’ve Worked With</h2>
+                    <p class="text-center">SPARK partners with organizations across industries—from corporations and startups to schools and non-profits—to deliver meaningful, results-driven learning experiences. Our growing network of clients reflects our commitment to tailored solutions, long-term collaboration, and sustainable impact.</p>
+                </div>
+            </div>
+            <?= get_template_part('template/logo_carousel') ?>
+        </div>
+</section>
 
 <section class="testimonial bg-[#FFFAF5]">
     <div class="wrapper">

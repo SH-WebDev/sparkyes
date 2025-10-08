@@ -29,10 +29,6 @@ Spark Yes is a modern, developer-focused WordPress theme built for flexibility a
 
 ---
 
-## Credits
-
-- [normalize.css](https://necolas.github.io/normalize.css/) — Nicolas Gallagher (MIT)
-
 ---
 
 ## License

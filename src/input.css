@@ -2,7 +2,7 @@
 
 .red_btn {
     @apply py-[12px] px-[24px] rounded-[2px] bg-[var(--red)] text-white w-fit block text-[16px] not-italic;
-    font-family: "Roboto", sans-serif;
+    font-family:"Roboto", sans-serif;
 
 }
 
@@ -15,7 +15,7 @@ section {
 }
 
 .mb-60 {
-    @apply !mb-[30px] md: !mb-[45px] lg: !mb-[60px];
+    @apply mb-[30px] md:mb-[45px] lg:mb-[60px];
 }
 
 .flex-center-center {
@@ -96,7 +96,7 @@ ol {
 }
 
 ul+p {
-    margin-top: 16px;
+    margin-top:16px;
 }
 
 input[type="text"],

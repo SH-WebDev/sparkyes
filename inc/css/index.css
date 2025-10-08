@@ -275,15 +275,6 @@ section.our_story .inquire_text a {
     line-height: 24px;
 }
 
-section.our_story .red_box {
-    padding: 30px 60px;
-    background: var(--Red, #FF4314);
-    gap: 24px;
-    -webkit-border-radius: 2px;
-    -moz-border-radius: 2px;
-    -ms-border-radius: 2px;
-    -o-border-radius: 2px;
-}
 
 section.our_story .red_box>div {
     flex: 1 1 calc((100% - 4 * 24px) / 5);
@@ -305,10 +296,6 @@ section.our_story .red_box span {
 section.our_story .red_box>div:not(:last-child) {
     margin: 0 auto;
     position: relative;
-}
-
-section.our_story .red_box>div {
-    justify-content: center;
 }
 
 section.our_story .red_box>div:not(:last-child)::after {

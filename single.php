@@ -143,7 +143,6 @@
                         'date' => get_the_date(),
                         'excerpt' => wpautop(get_the_excerpt()),
                         'img' => get_the_post_thumbnail_url(get_the_ID(), 'medium') ?: get_template_directory_uri() . '/assets/images/placeholder.png',
-                        'date' => get_the_date(),
                         'class_main_content' => 'bg-white shadow-[0_4px_15px_0_rgba(0,0,0,0.05)]',
                         'author' => get_the_author(),
                     ];
