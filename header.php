@@ -1,6 +1,6 @@
 <?php
 $css_path = get_stylesheet_directory_uri() . '/inc/css'; ?>
-<html lang="en">
+<html lang="en"> 
 
 <head>
     <meta charset="UTF-8">
